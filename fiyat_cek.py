@@ -6,7 +6,7 @@ import datetime, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 LIG = os.environ.get("LIG", "Conquerors of Wraeclast")
 KOK = os.environ.get("KOK", "https://poe.ninja/poe2/api/economy")
 KIM = "poe2-helper-fiyat/1.0 (+https://github.com/%s)" % os.environ.get("GITHUB_REPOSITORY", "kisisel-kullanim")
-BORSA = ["Currency", "Fragments", "Abyss", "UncutGems", "LineageSupportGems", "Essences", "SoulCores", "Idols", "Runes", "Ritual", "Expedition", "Delirium", "Breach", "Verisium"]
+BORSA = ["Currency", "Fragments", "Abyss", "UncutGems", "LineageSupportGems", "Essences", "SoulCores", "Idols", "Runes", "Ritual", "Expedition", "Delirium", "Breach", "Verisium", "Forgemarks"]
 UNIQUE = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels", "UniqueCharms", "UniqueTablets", "UniqueSanctumRelics"]
 ARA = float(os.environ.get("ARA", "1.5"))
 
