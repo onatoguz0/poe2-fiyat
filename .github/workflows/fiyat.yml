@@ -1,7 +1,7 @@
 name: Fiyatlari guncelle
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
