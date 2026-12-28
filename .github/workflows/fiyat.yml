@@ -1,0 +1,20 @@
+name: Fiyatlari guncelle
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fiyat
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fiyat_cek.py
+      - run: |
+          git config user.name "fiyat-robotu"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fiyatlar.json
+          git diff --cached --quiet || (git commit -m "Fiyatlar $(date -u +%F_%H%M)" && git push)
