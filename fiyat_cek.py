@@ -26,9 +26,10 @@ def al(yol, tip):
 
 
 def yuvarla(x): return round(x) if x >= 100 else round(x, 1)
-
+def taze(): return os.path.exists("fiyatlar.json") and time.time() - datetime.datetime.strptime(json.load(open("fiyatlar.json", encoding="utf-8"))["tarih"] + " +0300", "%Y-%m-%d %H:%M %z").timestamp() < 100 * 60
 
 def main():
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and taze(): return print("Liste yeni, atlandi")
     fiyat, unique = {}, {}
     for t in BORSA:
         j = al("exchange/current", t)
